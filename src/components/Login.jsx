@@ -18,6 +18,7 @@ export const Login = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const loginTypesList = useSelector((state) => state.user.loginTypesList);
   const attachmentsList = useSelector((state) => state.user.attachmentsList);
+  const hashedToken = useSelector((state) => state.user.hashedToken);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConnectDevicePopup, setShowConnectDevicePopup] = useState(false);
@@ -67,7 +68,12 @@ export const Login = () => {
       .then((res) => res.payload)
       .then((res) => {
         if (res.isSuccess) {
-          console.log("🚀 ~ onSubmit ~ res:", res);
+          if (selectedType === UserType.SchoolAdmin) {
+            const dashboardUrl = `${import.meta.env.VITE_DASHBOARD_URL}/auth/callback?access_token=${hashedToken}`;
+            window.location.href = dashboardUrl;
+          } else {
+            navigate("/");
+          }
         } else {
           if (res.validationErrors) {
             const handledFields = new Set();

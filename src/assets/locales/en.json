@@ -249,5 +249,8 @@
   "email_invalid": "Invalid email address",
   "registered_successfully": "Account created successfully",
   "choose_your_photo": "Choose your photo",
-  "ROLE_NOT_MATCHED": "Role not matched"
+  "ROLE_NOT_MATCHED": "Role not matched",
+  "reset_password_successfully": "Password reset successfully",
+  "logout": "Logout",
+  "dashboard": "Dashboard"
 }

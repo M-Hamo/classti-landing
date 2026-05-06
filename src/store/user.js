@@ -2,6 +2,7 @@ import axios from "../api/axios";
 import { createSlice } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { decryptData, encryptData } from "../utils/crypto-js";
+import { jwtDecode } from "jwt-decode";
 import { EndPoints } from "../utils/endPoints";
 
 import schoolIcon from "../assets/icons/fi_763330.svg";
@@ -42,9 +43,12 @@ const loginTypesList = [
   },
 ];
 
+const savedToken = localStorage.getItem(CurrentUserKey) || null;
+
 const initialState = {
   loginTypesList: loginTypesList,
-  token: decryptData(localStorage.getItem(CurrentUserKey)) || null,
+  hashedToken: savedToken,
+  user: savedToken ? jwtDecode(decryptData(savedToken)) : null,
   countriesList: [],
   attachmentsList: [],
 };
@@ -52,7 +56,13 @@ const initialState = {
 export const userSlice = createSlice({
   name: "user",
   initialState,
-  reducers: {},
+  reducers: {
+    logout(state) {
+      state.user = null;
+      state.hashedToken = null;
+      localStorage.removeItem(CurrentUserKey);
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(getAllCountriesAsync.fulfilled, (state, action) => {
       state.countriesList = action.payload;
@@ -61,8 +71,10 @@ export const userSlice = createSlice({
       state.attachmentsList = action.payload;
     });
     builder.addCase(loginAsync.fulfilled, (state, action) => {
-      state.token = action.payload?.data?.token;
-      localStorage.setItem(CurrentUserKey, encryptData(action.payload?.data?.token));
+      const token = encryptData(action.payload?.data?.token || {});
+      state.hashedToken = token;
+      state.user = token ? jwtDecode(token) : null;
+      localStorage.setItem(CurrentUserKey, token);
     });
   },
 });
@@ -153,3 +165,18 @@ export const verifyForgetPassAsync = createAsyncThunk(
     }
   }
 );
+
+export const resetPassAsync = createAsyncThunk(
+  "user/resetPassAsync",
+  async (payload, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(EndPoints.publicApis.resetPassword, payload);
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
+export const { logout } = userSlice.actions;
+export default userSlice.reducer;

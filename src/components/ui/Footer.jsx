@@ -103,9 +103,9 @@ export const Footer = () => {
             {t("follow_us")}
           </h4>
           <div className="flex items-center gap-2">
-            {socialIcons.map((social) => (
+            {socialIcons.map((social, index) => (
               <a
-                key={social.name}
+                key={index}
                 href={social.href}
                 className="flex h-7.5 w-7.5 items-center justify-center rounded-xl border border-white/20 bg-white/7 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ring-1 ring-white/7 backdrop-blur-lg transition-all duration-300 hover:scale-115"
               >

@@ -60,8 +60,9 @@ export const ContactUs = () => {
               0541558852
             </span>
           </a>
+
           <a
-            href="mailto:info@classti.sa"
+            href="mailto:Info@classti.com"
             className="group flex items-center justify-start gap-2"
           >
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5">
@@ -69,7 +70,7 @@ export const ContactUs = () => {
             </div>
 
             <span className="font-ibm-regular text-sm text-white group-hover:underline">
-              info@classti.sa
+              Info@classti.com
             </span>
           </a>
           <a

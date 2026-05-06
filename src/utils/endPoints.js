@@ -6,5 +6,6 @@ export class EndPoints {
     getLKAttachments: "LKCountries/GetLKAttachments",
     forgetPassword: "Auth/ForgetPassword",
     verifyForgetPassword: "Auth/VerifyForgetPassword",
+    resetPassword: "/Auth/ResetPassword",
   };
 }

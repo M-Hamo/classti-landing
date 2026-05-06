@@ -2,24 +2,67 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { AuthLayout } from "./ui/AuthLayout";
+import { useDispatch } from "react-redux";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { resetPassAsync } from "../store/user";
+
+import { AppButton } from "./ui/AppButton";
+import { Toaster } from "./ui/Toaster";
 
 export const ResetPassword = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
+  const userType = searchParams.get("userType");
+  const userId = searchParams.get("userId");
+  const resetToken = searchParams.get("resetToken")?.replaceAll(" ", "+");
+
+  const [showToaster, setShowToaster] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const {
     register,
     handleSubmit,
     watch,
+    setError,
     formState: { errors },
   } = useForm({ mode: "onBlur" });
 
   const password = watch("password");
+  const confirmPassword = watch("confirmPassword");
 
   const onSubmit = (data) => {
-    console.log("Reset Password data:", data);
-    // Add logic to reset password
+    setLoading(true);
+    setErrorMsg("");
+    dispatch(resetPassAsync({ ...data, userId, resetToken }))
+      .unwrap()
+      .then((res) => {
+        if (res.isSuccess) {
+          setShowToaster(true);
+          setTimeout(() => navigate(`/login?userType=${userType}`), 1500);
+        } else {
+          if (res.validationErrors) {
+            const handledFields = new Set();
+            res.validationErrors.forEach((err) => {
+              let fieldName =
+                err.propertyName.charAt(0).toLowerCase() + err.propertyName.slice(1);
+
+              if (!handledFields.has(fieldName)) {
+                setError(fieldName, { type: "server", message: err.errorMessage });
+                handledFields.add(fieldName);
+              }
+            });
+          }
+
+          setErrorMsg(res?.message);
+        }
+      })
+      .catch((err) => setErrorMsg(err?.error?.message))
+      .finally(() => setLoading(false));
   };
 
   return (
@@ -149,13 +192,28 @@ export const ResetPassword = () => {
           </p>
         </div>
 
-        <button
-          type="submit"
-          className="font-ibm-semiBold mt-2 h-14 w-full cursor-pointer rounded-2xl bg-[#00512E] text-lg text-white shadow-lg transition-all hover:bg-[#003D22] active:scale-[0.98] md:mt-6"
-        >
-          {t("set_password")}
-        </button>
+        <p className="font-ibm-medium text-start text-xs text-red-500">
+          {t(errorMsg) || "\u00A0"}
+        </p>
+
+        <AppButton
+          className="mt-2"
+          disabled={
+            !password ||
+            !confirmPassword ||
+            !!errors.password ||
+            !!errors.confirmPassword ||
+            password !== confirmPassword
+          }
+          loading={loading}
+          text={t("set_password")}
+        />
       </form>
+      <Toaster
+        show={showToaster}
+        onClose={() => setShowToaster(false)}
+        message={t("reset_password_successfully")}
+      />
     </AuthLayout>
   );
 };

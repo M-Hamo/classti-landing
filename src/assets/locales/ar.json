@@ -249,5 +249,8 @@
   "email_invalid": "البريد الإلكتروني غير صحيح",
   "registered_successfully": " تم إنشاء حساب بنجاح",
   "choose_your_photo": "اختر صورتك",
-  "ROLE_NOT_MATCHED": "الدور غير صحيح"
+  "ROLE_NOT_MATCHED": "الدور غير صحيح",
+  "reset_password_successfully": " تم إعادة تعيين كلمة المرور بنجاح",
+  "logout": "تسجيل الخروج",
+  "dashboard": "لوحة التحكم"
 }

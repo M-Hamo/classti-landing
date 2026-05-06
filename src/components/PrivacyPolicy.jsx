@@ -116,9 +116,12 @@ export const PrivacyPolicy = () => {
                 </p>
               </div>
 
-              <button className="font-ibm-semiBold h-14 w-full cursor-pointer rounded-2xl bg-[#00512E] px-8 text-lg text-white shadow-lg transition-all hover:bg-[#003D22] active:scale-[0.98] md:mt-4 md:w-auto">
+              <a
+                href="mailto:Support@classti.com"
+                className="font-ibm-semiBold flex h-14 w-full cursor-pointer items-center justify-center rounded-2xl bg-[#00512E] px-8 text-lg text-white shadow-lg transition-all hover:bg-[#003D22] active:scale-[0.98] md:mt-4 md:w-auto"
+              >
                 {t("usage_policy_cta_button")}
-              </button>
+              </a>
             </div>
           </div>
         </section>
