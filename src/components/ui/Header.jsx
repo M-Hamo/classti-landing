@@ -101,6 +101,7 @@ export const Header = () => {
             <Link
               key={link.name}
               to={"/" + link.href}
+              aria-current={activeHash === link.href ? "page" : undefined}
               className={`${
                 activeHash === link.href ? "text-[#00512E]" : "text-[#0E1F1F]"
               } font-ibm-medium text-sm transition-opacity hover:text-[#00512E]`}
@@ -113,9 +114,10 @@ export const Header = () => {
         <div className="flex items-center justify-center gap-2 lg:hidden">
           <button
             onClick={() => setIsMenuOpen(true)}
+            aria-label={t("open_menu")}
             className="flex h-10 w-10 cursor-pointer items-center justify-center border-none outline-none"
           >
-            <img src={menuIcon} alt="menu" className="h-6 w-6" />
+            <img src={menuIcon} alt="" className="h-6 w-6" />
           </button>
 
           <img src={logo} alt="logo" className="block h-6 w-20" />
@@ -129,6 +131,9 @@ export const Header = () => {
               <button
                 className="font-ibm-medium flex h-12 cursor-pointer items-center gap-2 rounded-xl border-none bg-transparent px-4 text-sm transition-all outline-none hover:bg-[#00512E]/5"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                aria-haspopup="true"
+                aria-expanded={isDropdownOpen}
+                aria-label={t("user_menu")}
               >
                 <span className="font-ibm-bold flex max-h-9.5 min-h-9.5 max-w-9.5 min-w-9.5 items-center justify-center rounded-full bg-[#00512E] text-base text-white uppercase">
                   {shortName}
@@ -209,9 +214,10 @@ export const Header = () => {
 
               <Link
                 to="/login"
+                aria-label={t("login_btn")}
                 className="font-ibm-semiBold flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl bg-[#00512E] text-base text-white transition-transform hover:bg-[#00512E]/90 active:scale-[0.98] lg:hidden"
               >
-                <img src={fi_1077063} alt="logo" className="block h-4 w-4" />
+                <img src={fi_1077063} alt="" className="block h-4 w-4" />
               </Link>
             </>
           )}

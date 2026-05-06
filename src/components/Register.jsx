@@ -7,6 +7,7 @@ import ReactCountryFlag from "react-country-flag";
 
 import { getAllCountriesAsync, registerUserAsync, UserType } from "../store/user";
 import { AuthLayout } from "./ui/AuthLayout";
+import { SEO } from "./ui/SEO";
 import { Toaster } from "./ui/Toaster";
 import { PhoneNumberInput } from "./ui/PhoneNumberInput";
 import { AppButton } from "./ui/AppButton";
@@ -99,7 +100,12 @@ export const Register = () => {
   };
 
   return (
-    <AuthLayout description="footer_desc">
+    <>
+      <SEO 
+        title={t("seo_register_title")}
+        description={t("seo_register_desc")}
+      />
+      <AuthLayout description="footer_desc">
       <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
         {t("register_title")}
       </h2>
@@ -404,6 +410,7 @@ export const Register = () => {
         message={t("registered_successfully")}
       />
     </AuthLayout>
+    </>
   );
 };
 

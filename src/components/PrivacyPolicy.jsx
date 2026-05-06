@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { MainLayout } from "./ui/MainLayout";
+import { SEO } from "./ui/SEO";
 
 import starIcon from "../assets/icons/star.svg";
 import childIcon from "../assets/icons/child.svg";
@@ -11,7 +12,12 @@ export const PrivacyPolicy = () => {
   const { t } = useTranslation();
 
   return (
-    <MainLayout>
+    <>
+      <SEO 
+        title={t("seo_privacy_title")}
+        description={t("seo_privacy_desc")}
+      />
+      <MainLayout>
       <main
         id="main"
         className="relative z-10 flex flex-1 flex-col items-center gap-4 px-4 pt-11 md:pt-10"
@@ -127,5 +133,6 @@ export const PrivacyPolicy = () => {
         </section>
       </main>
     </MainLayout>
+    </>
   );
 };

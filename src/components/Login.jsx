@@ -5,6 +5,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 
 import { AuthLayout } from "./ui/AuthLayout";
+import { SEO } from "./ui/SEO";
 import { ConnectDevicePopup } from "./ui/ConnectDevicePopup";
 import { PhoneNumberInput } from "./ui/PhoneNumberInput";
 import { AppButton } from "./ui/AppButton";
@@ -97,13 +98,18 @@ export const Login = () => {
   };
 
   return (
-    <AuthLayout description={selectedLoginType?.desc}>
-      <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
-        {t("login_title")}
-      </h2>
-      <p className="font-ibm-medium mt-1 text-start text-sm text-[#5B6161]">
-        {t(selectedLoginType?.sub_desc || "")}
-      </p>
+    <>
+      <SEO 
+        title={t("seo_login_title")}
+        description={t("seo_login_desc")}
+      />
+      <AuthLayout description={selectedLoginType?.desc}>
+        <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
+          {t("login_title")}
+        </h2>
+        <p className="font-ibm-medium mt-1 text-start text-sm text-[#5B6161]">
+          {t(selectedLoginType?.sub_desc || "")}
+        </p>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
@@ -304,5 +310,6 @@ export const Login = () => {
         onClose={() => setShowConnectDevicePopup(false)}
       />
     </AuthLayout>
+    </>
   );
 };

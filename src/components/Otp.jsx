@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AuthLayout } from "./ui/AuthLayout";
+import { SEO } from "./ui/SEO";
 import { AppButton } from "./ui/AppButton";
 import { useDispatch } from "react-redux";
 import { forgetPasswordAsync, verifyForgetPassAsync } from "../store/user";
@@ -91,7 +92,12 @@ export const Otp = () => {
   };
 
   return (
-    <AuthLayout>
+    <>
+      <SEO 
+        title={t("seo_forget_pass_title")}
+        description={t("seo_forget_pass_desc")}
+      />
+      <AuthLayout>
       <div className="flex flex-col items-stretch justify-start gap-3">
         <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
           {t("forget_password_title")}
@@ -157,5 +163,6 @@ export const Otp = () => {
         </form>
       </div>
     </AuthLayout>
+    </>
   );
 };

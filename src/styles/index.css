@@ -6,12 +6,16 @@ html {
   scroll-padding-top: 100px;
 }
 
-html,
 body {
   width: 100%;
   overflow-x: hidden;
   font-family: "ibm-regular";
   background-color: #f6f8f9;
+}
+
+:focus-visible {
+  outline: 2px solid #00512E;
+  outline-offset: 2px;
 }
 
 @keyframes dot-pulse {
@@ -49,6 +53,24 @@ img {
 @utility icon-gold {
   filter: brightness(0) saturate(100%) invert(43%) sepia(61%) saturate(3369%)
     hue-rotate(34deg) brightness(94%) contrast(101%);
+}
+
+/* performance: content-visibility for off-screen sections */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px; /* placeholder size before render */
+}
+
+/* Ensure above-the-fold content is always visible */
+#main, 
+header {
+  content-visibility: visible;
+}
+
+/* Accessibility: improve placeholder contrast */
+::placeholder {
+  color: #646969;
+  opacity: 1;
 }
 
 /* Remove Autofill Background */

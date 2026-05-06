@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { AuthLayout } from "./ui/AuthLayout";
+import { SEO } from "./ui/SEO";
 import { PhoneNumberInput } from "./ui/PhoneNumberInput";
 import { AppButton } from "./ui/AppButton";
 import { forgetPasswordAsync } from "../store/user";
@@ -62,7 +63,12 @@ export const ForgetPassword = () => {
   };
 
   return (
-    <AuthLayout>
+    <>
+      <SEO 
+        title={t("seo_forget_pass_title")}
+        description={t("seo_forget_pass_desc")}
+      />
+      <AuthLayout>
       <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
         {t("forget_password_title")}
       </h2>
@@ -89,5 +95,6 @@ export const ForgetPassword = () => {
         <AppButton className="mt-1!" text={t("send_code")} loading={loading} />
       </form>
     </AuthLayout>
+    </>
   );
 };

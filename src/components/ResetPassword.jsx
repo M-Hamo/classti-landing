@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { AuthLayout } from "./ui/AuthLayout";
+import { SEO } from "./ui/SEO";
 import { useDispatch } from "react-redux";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { resetPassAsync } from "../store/user";
@@ -66,7 +67,12 @@ export const ResetPassword = () => {
   };
 
   return (
-    <AuthLayout>
+    <>
+      <SEO 
+        title={t("seo_forget_pass_title")}
+        description={t("seo_forget_pass_desc")}
+      />
+      <AuthLayout>
       <h2 className="font-ibm-bold text-start text-2xl text-[#0E1F1F]">
         {t("reset_password_title")}
       </h2>
@@ -215,5 +221,6 @@ export const ResetPassword = () => {
         message={t("reset_password_successfully")}
       />
     </AuthLayout>
+    </>
   );
 };

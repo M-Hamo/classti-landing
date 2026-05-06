@@ -15,22 +15,27 @@ export const Footer = () => {
 
   const socialIcons = [
     {
+      name: "Snapchat",
       href: "#",
       icon: snapchatIcon,
     },
     {
+      name: "TikTok",
       href: "#",
       icon: tiktokIcon,
     },
     {
+      name: "YouTube",
       href: "#",
       icon: youtubeIcon,
     },
     {
+      name: "WhatsApp",
       href: "#",
       icon: whatsappIcon,
     },
     {
+      name: "Facebook",
       href: "#",
       icon: facebookIcon,
     },
@@ -107,9 +112,10 @@ export const Footer = () => {
               <a
                 key={index}
                 href={social.href}
+                aria-label={t("follow_us_on", { social: social.name })}
                 className="flex h-7.5 w-7.5 items-center justify-center rounded-xl border border-white/20 bg-white/7 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ring-1 ring-white/7 backdrop-blur-lg transition-all duration-300 hover:scale-115"
               >
-                <img src={social.icon} alt="social" className="h-4 w-4" />
+                <img src={social.icon} alt="" className="h-4 w-4" />
               </a>
             ))}
           </div>

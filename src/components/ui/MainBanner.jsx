@@ -63,13 +63,15 @@ export const MainBanner = () => {
 
       <img
         src={dashboardBanner}
-        alt="dashboard"
+        alt={t("dashboard_preview_alt")}
+        fetchPriority="high"
         className="hidden w-full md:-mt-4 md:block md:h-[804px] lg:w-10/12"
       />
 
       <img
         src={dashboardBannerMobile}
-        alt="dashboard"
+        alt={t("dashboard_preview_alt")}
+        fetchPriority="high"
         className="w-full md:hidden md:h-[804px] md:w-10/12"
       />
 

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 export const ImageCarousel = ({ images = [], duration = 3000, className = "" }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
@@ -75,7 +75,8 @@ export const ImageCarousel = ({ images = [], duration = 3000, className = "" }) 
         <img
           key={index}
           src={img}
-          alt={`Slide ${index + 1}`}
+          alt={t("carousel_slide_alt", { index: index + 1 })}
+          loading="lazy"
           className={`absolute top-0 left-0 h-full w-full rounded-2xl object-cover transition-opacity duration-700 ease-in-out ${
             currentIndex === index ? "z-10 opacity-100" : "z-0 opacity-0"
           }`}

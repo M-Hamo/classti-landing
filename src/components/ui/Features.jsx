@@ -170,7 +170,8 @@ export const Features = () => {
               <img
                 className="h-[138px] min-h-[138px] rounded-xl border-[.5px] border-[#F4F4D1] md:h-[180px] md:min-h-[180px]"
                 src={mapImg}
-                alt="map"
+                alt={t("bus_route")}
+                loading="lazy"
               />
             </div>
           </div>
@@ -460,7 +461,7 @@ export const Features = () => {
                 key={idx}
                 className="flex h-[104px] items-center justify-start gap-3 rounded-3xl border border-[#99FFD3] bg-[#F2FCF8] p-2 shadow-sm md:gap-6 md:p-3 md:px-6"
               >
-                <img src={item.icon} alt="icon" className="h-10.5 w-10.5" />
+                <img src={item.icon} alt="" loading="lazy" className="h-10.5 w-10.5" />
 
                 <div className="flex flex-col items-start justify-center gap-1 md:gap-2">
                   <h4 className="font-ibm-medium text-sm text-[#5B6161]">

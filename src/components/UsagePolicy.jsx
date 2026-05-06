@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { MainLayout } from "./ui/MainLayout";
+import { SEO } from "./ui/SEO";
 
 import starIcon from "../assets/icons/star.svg";
 import childIcon from "../assets/icons/child.svg";
@@ -11,7 +12,12 @@ export const UsagePolicy = () => {
   const { t } = useTranslation();
 
   return (
-    <MainLayout>
+    <>
+      <SEO 
+        title={t("seo_usage_title")}
+        description={t("seo_usage_desc")}
+      />
+      <MainLayout>
       <main
         id="main"
         className="relative z-10 flex flex-1 flex-col items-center gap-4 px-4 pt-11 md:pt-10"
@@ -198,5 +204,6 @@ export const UsagePolicy = () => {
         </section>
       </main>
     </MainLayout>
+    </>
   );
 };

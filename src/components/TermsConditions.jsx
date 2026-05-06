@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { MainLayout } from "./ui/MainLayout";
+import { SEO } from "./ui/SEO";
 
 import starIcon from "../assets/icons/star.svg";
 import checkRoundedIcon from "../assets/icons/check_rounded.svg";
@@ -12,7 +13,11 @@ export const TermsConditions = () => {
   const { t } = useTranslation();
 
   return (
-    <MainLayout>
+    <>
+      <SEO 
+        title={t("terms_conditions")}
+      />
+      <MainLayout>
       <main
         id="main"
         className="relative z-10 flex flex-1 flex-col items-center gap-4 px-4 pt-11 md:pt-10"
@@ -131,5 +136,6 @@ export const TermsConditions = () => {
         </section>
       </main>
     </MainLayout>
+    </>
   );
 };

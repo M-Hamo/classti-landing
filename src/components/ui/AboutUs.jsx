@@ -62,7 +62,7 @@ export const AboutUs = () => {
           {aboutCards.map((card, index) => (
             <div key={index} className="flex flex-row items-start justify-start gap-4">
               <div className="flex h-12 min-h-12 w-12 min-w-12 items-center justify-center rounded-lg border border-[#F4F4D1] bg-[#F9F9E9]">
-                <img src={yellowStart} alt="yellow-start" className="h-6 w-6" />
+                <img src={yellowStart} alt="" loading="lazy" className="h-6 w-6" />
               </div>
               <div className="gap-.5 flex flex-col items-start justify-start">
                 <h3 className="font-ibm-semiBold text-base leading-7.5 text-[#0E1F1F]">

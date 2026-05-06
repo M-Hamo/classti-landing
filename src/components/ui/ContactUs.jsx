@@ -30,7 +30,7 @@ export const ContactUs = () => {
     >
       <div className="flex flex-col items-start justify-start gap-4">
         <div className="flex h-7.5 items-center justify-center gap-2 rounded-2xl border border-[#CCCCCC] bg-[#E5FFF4] px-3 py-1">
-          <img src={phoneIcon} alt="about" className="h-4 w-4" />
+          <img src={phoneIcon} alt="" loading="lazy" className="h-4 w-4" />
           <span className="font-ibm-semiBold text-sm text-[#00512E]">
             {t("contact_us")}
           </span>

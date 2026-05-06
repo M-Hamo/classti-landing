@@ -14,6 +14,8 @@ export const AppButton = ({
       type={type}
       disabled={isDisabled}
       onClick={onClick}
+      aria-busy={loading}
+      aria-live="polite"
       className={`font-ibm-semiBold mt-2 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#00512E] text-lg text-white shadow-lg transition-all hover:bg-[#003D22] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:bg-[#00512E] disabled:active:scale-100 md:mt-6 ${className}`}
       {...props}
     >

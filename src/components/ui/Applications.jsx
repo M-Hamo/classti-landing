@@ -149,7 +149,8 @@ export const Applications = () => {
                 {tabs[selectedIndex].img && (
                   <img
                     src={tabs[selectedIndex].img}
-                    alt="feature"
+                    alt={t(tabs[selectedIndex].title)}
+                    loading="lazy"
                     className="h-auto w-full md:h-[662.53px]"
                   />
                 )}
@@ -288,7 +289,8 @@ export const Applications = () => {
                 {parentAppTabs[parentSelectedIndex].img && (
                   <img
                     src={parentAppTabs[parentSelectedIndex].img}
-                    alt="feature"
+                    alt={t(parentAppTabs[parentSelectedIndex].title)}
+                    loading="lazy"
                     className="h-auto w-full md:h-[662.53px]"
                   />
                 )}
