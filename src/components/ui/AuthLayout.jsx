@@ -58,7 +58,8 @@ export const AuthLayout = ({ children, description = "" }) => {
 
         <div className="flex items-center gap-4 md:gap-6">
           <a
-            href="#"
+            href="mailto:Support@classti.com"
+            aria-label="Contact support via email"
             className="font-ibm-medium text-sm text-[#0E1F1F] transition-opacity hover:text-[#00512E]"
           >
             {t("support")}
