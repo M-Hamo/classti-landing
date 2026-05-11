@@ -58,7 +58,7 @@ export const PhoneNumberInput = ({
               message: t("mobile_invalid"),
             },
           })}
-          className="font-ibm-regular w-full rounded-2xl bg-transparent py-2 text-sm outline-none placeholder:text-[#878F8F]"
+          className="font-ibm-regular w-full rounded-2xl bg-transparent py-2 text-sm outline-none! placeholder:text-[#878F8F]"
         />
         <span className="font-ibm-regular px-4 text-sm text-[#878F]">
           {selectedCountry?.code}
