@@ -91,7 +91,7 @@ export const ImageCarousel = ({ images = [], duration = 3000, className = "" }) 
               setCurrentIndex(index);
               setIsPaused(false);
             }}
-            className={`cursor-pointer rounded-full border-none transition-all duration-300 outline-none active:scale-[0.98] ${
+            className={`cursor-pointer rounded-full border-none transition-all duration-300 outline-none! active:scale-[0.98] ${
               currentIndex === index
                 ? "h-3 w-3 bg-[#00512E] shadow-sm"
                 : "h-2 w-2 bg-[#00512E]/20 shadow-sm hover:bg-[#00512E]/30"

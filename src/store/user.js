@@ -45,10 +45,25 @@ const loginTypesList = [
 
 const savedToken = localStorage.getItem(CurrentUserKey) || null;
 
+const getSavedUser = () => {
+  if (!savedToken) return null;
+  try {
+    const decrypted = decryptData(savedToken);
+    if (typeof decrypted !== "string" || !decrypted.includes(".")) {
+      localStorage.removeItem(CurrentUserKey);
+      return null;
+    }
+    return jwtDecode(decrypted);
+  } catch {
+    localStorage.removeItem(CurrentUserKey);
+    return null;
+  }
+};
+
 const initialState = {
   loginTypesList: loginTypesList,
   hashedToken: savedToken,
-  user: savedToken ? jwtDecode(decryptData(savedToken)) : null,
+  user: getSavedUser(),
   countriesList: [],
   attachmentsList: [],
 };
@@ -71,10 +86,13 @@ export const userSlice = createSlice({
       state.attachmentsList = action.payload;
     });
     builder.addCase(loginAsync.fulfilled, (state, action) => {
-      const token = encryptData(action.payload?.data?.token || {});
-      state.hashedToken = token;
-      state.user = token ? jwtDecode(token) : null;
-      localStorage.setItem(CurrentUserKey, token);
+      const rawToken = action.payload?.data?.token;
+      if (rawToken && typeof rawToken === "string") {
+        const token = encryptData(rawToken);
+        state.hashedToken = token;
+        state.user = jwtDecode(rawToken);
+        localStorage.setItem(CurrentUserKey, token);
+      }
     });
   },
 });

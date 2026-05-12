@@ -115,7 +115,7 @@ export const Header = () => {
           <button
             onClick={() => setIsMenuOpen(true)}
             aria-label={t("open_menu")}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center border-none outline-none"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center border-none outline-none!"
           >
             <img src={menuIcon} alt="" className="h-6 w-6" />
           </button>
@@ -129,7 +129,7 @@ export const Header = () => {
           {user ? (
             <div className="relative" ref={dropdownRef}>
               <button
-                className="font-ibm-medium flex h-12 cursor-pointer items-center gap-2 rounded-xl border-none bg-transparent px-4 text-sm transition-all outline-none hover:bg-[#00512E]/5"
+                className="font-ibm-medium flex h-12 cursor-pointer items-center gap-2 rounded-xl border-none bg-transparent px-4 text-sm transition-all outline-none! hover:bg-[#00512E]/5"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 aria-haspopup="true"
                 aria-expanded={isDropdownOpen}

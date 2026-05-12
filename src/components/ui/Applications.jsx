@@ -160,7 +160,7 @@ export const Applications = () => {
                 {tabs.map((item, idx) => (
                   <button
                     key={idx}
-                    className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:bg-[#F7F7F7] hover:shadow-sm md:active:scale-105 ${idx === selectedIndex ? "border-[#009957]! bg-white! shadow-sm! md:scale-105!" : ""}`}
+                    className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:bg-[#F7F7F7] hover:shadow-sm md:active:scale-105 ${idx === selectedIndex ? "border-[#009957]! bg-white! shadow-sm! md:scale-105!" : ""}`}
                     onClick={() => setSelectedIndex(idx)}
                   >
                     <div
@@ -188,14 +188,14 @@ export const Applications = () => {
                 ))}
 
                 <div className="flex items-center justify-start gap-3">
-                  <button className="h-[39px] w-[134px] cursor-pointer rounded-lg border border-[#E6E6E6] outline-none active:scale-[0.98]">
+                  <button className="h-[39px] w-[134px] cursor-pointer rounded-lg border border-[#E6E6E6] outline-none! active:scale-[0.98]">
                     <img
                       src={appStore}
                       alt="app store"
                       className="h-full w-full rounded-lg object-cover"
                     />
                   </button>
-                  <button className="h-[39px] w-[134px] cursor-pointer overflow-hidden rounded-lg outline-none active:scale-[0.98]">
+                  <button className="h-[39px] w-[134px] cursor-pointer overflow-hidden rounded-lg outline-none! active:scale-[0.98]">
                     <img
                       src={googlePlay}
                       alt="google play"
@@ -231,7 +231,7 @@ export const Applications = () => {
             <div className="grid-col-1 grid w-full gap-4 px-4 md:grid-cols-4 md:gap-9.5">
               <div className="hidden h-full flex-col items-stretch justify-around md:flex">
                 <button
-                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 2 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
+                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 2 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
                   onClick={() => setParentSelectedIndex(2)}
                 >
                   <div
@@ -258,7 +258,7 @@ export const Applications = () => {
                 </button>
 
                 <button
-                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 3 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
+                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 3 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
                   onClick={() => setParentSelectedIndex(3)}
                 >
                   <div
@@ -298,7 +298,7 @@ export const Applications = () => {
 
               <div className="hidden h-full flex-col items-stretch justify-around md:flex">
                 <button
-                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 0 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
+                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 0 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
                   onClick={() => setParentSelectedIndex(0)}
                 >
                   <div
@@ -325,7 +325,7 @@ export const Applications = () => {
                 </button>
 
                 <button
-                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 1 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
+                  className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:shadow-sm active:scale-105 ${parentSelectedIndex === 1 ? "scale-105! border-[#009957]! shadow-sm!" : ""}`}
                   onClick={() => setParentSelectedIndex(1)}
                 >
                   <div
@@ -356,7 +356,7 @@ export const Applications = () => {
                 {parentAppTabs.map((item, idx) => (
                   <button
                     key={idx}
-                    className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none hover:border-[#009957] hover:bg-[#F7F7F7] hover:shadow-sm md:active:scale-105 ${idx === parentSelectedIndex ? "border-[#009957]! bg-white! shadow-sm! md:scale-105!" : ""}`}
+                    className={`group flex min-h-[88px] cursor-pointer items-start justify-start gap-3 rounded-2xl border border-[#E6E6E6] bg-white p-3 transition-all duration-300 ease-in-out outline-none! hover:border-[#009957] hover:bg-[#F7F7F7] hover:shadow-sm md:active:scale-105 ${idx === parentSelectedIndex ? "border-[#009957]! bg-white! shadow-sm! md:scale-105!" : ""}`}
                     onClick={() => setParentSelectedIndex(idx)}
                   >
                     <div

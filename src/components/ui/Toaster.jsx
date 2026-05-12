@@ -9,7 +9,7 @@ export const Toaster = ({ show, onClose, message }) => {
       <div className="animate-in fade-in zoom-in relative flex h-[363px] w-[533px] flex-col items-center justify-center gap-8 rounded-[32px] bg-white p-10 shadow-2xl duration-300">
         <button
           onClick={onClose}
-          className="absolute top-6 left-6 h-5 w-5 cursor-pointer border-none outline-none"
+          className="absolute top-6 left-6 h-5 w-5 cursor-pointer border-none outline-none!"
         >
           <img src={closeIcon} alt="close" className="h-4 w-4" />
         </button>

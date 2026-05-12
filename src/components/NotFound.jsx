@@ -10,7 +10,7 @@ function NotFound() {
       <button className="mt-5">
         <Link
           to="/"
-          className="group relative inline-block text-sm font-medium text-[#6366f1] focus:outline-none focus:ring active:text-[#4f46e5]"
+          className="group relative inline-block text-sm font-medium text-[#6366f1] focus:ring focus:outline-none! active:text-[#4f46e5]"
         >
           <span className="absolute inset-0 translate-x-0.5 translate-y-0.5 bg-[#6366f1] transition-transform group-hover:translate-x-0 group-hover:translate-y-0"></span>
           <span className="relative block border border-current bg-[#0a0a0c] px-8 py-3">

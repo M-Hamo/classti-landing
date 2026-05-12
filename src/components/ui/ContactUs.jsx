@@ -103,7 +103,7 @@ export const ContactUs = () => {
             type="text"
             required
             placeholder={t("full_name_placeholder")}
-            className="font-ibm-regular h-12 w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none focus:border-[#07C951]"
+            className="font-ibm-regular h-12 w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none! focus:border-[#07C951]"
           />
         </div>
 
@@ -116,7 +116,7 @@ export const ContactUs = () => {
             type="email"
             required
             placeholder={t("email_placeholder")}
-            className="font-ibm-regular h-12 w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none focus:border-[#07C951]"
+            className="font-ibm-regular h-12 w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none! focus:border-[#07C951]"
           />
         </div>
 
@@ -129,7 +129,7 @@ export const ContactUs = () => {
             placeholder={t("message_placeholder")}
             rows={3}
             required
-            className="font-ibm-regular w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none focus:border-[#07C951]"
+            className="font-ibm-regular w-full rounded-xl border border-white/43 bg-[#00512E]/10 px-4 py-2 text-sm text-white placeholder-[#B8B8B8] transition-all outline-none! focus:border-[#07C951]"
           />
         </div>
 
